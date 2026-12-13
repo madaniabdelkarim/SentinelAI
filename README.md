@@ -1,4 +1,7 @@
-# 🛡️ SentinelAI — AI-Assisted SOC Analysis Platform
+﻿# ðŸ›¡ï¸ SentinelAI â€” AI-Assisted SOC Analysis Platform
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 > A professional cybersecurity SOC dashboard that analyzes security logs, detects suspicious activities, calculates risk scores, and uses Qwen AI to explain incidents.
 
@@ -8,7 +11,10 @@
 
 ---
 
-## 📋 Project Overview
+## ðŸ“‹ Project Overview
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 SentinelAI is a lightweight, AI-powered Security Operations Center (SOC) analysis platform designed for security analysts who need to:
 
@@ -18,11 +24,14 @@ SentinelAI is a lightweight, AI-powered Security Operations Center (SOC) analysi
 - **Leverage AI** (Qwen) for incident explanation and investigation guidance
 - **Generate reports** for documentation and compliance
 
-Built for systems with **8GB RAM and no GPU** — uses API-based AI instead of local models.
+Built for systems with **8GB RAM and no GPU** â€” uses API-based AI instead of local models.
 
 ---
 
-## 🏗️ Architecture
+## ðŸ—ï¸ Architecture
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ```mermaid
 graph TB
@@ -61,9 +70,15 @@ graph TB
 
 ---
 
-## ✨ Features
+## âœ¨ Features
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ### A. Security Log Analyzer
+
+![Dashboard Preview](assets/dashboard.png)
+
 - Import JSON and CSV log files
 - Automatic field normalization (handles multiple field name conventions)
 - Timestamp parsing across multiple formats
@@ -71,39 +86,51 @@ graph TB
 - File validation with detailed error reporting
 
 ### B. Threat Detection Engine
+
+![Dashboard Preview](assets/dashboard.png)
+
 Five explainable detection rules:
 
 | Rule | Description | Severity Range |
 |------|-------------|----------------|
-| **Brute-Force Login** | Multiple failed logins from same IP | Medium → Critical |
-| **Suspicious PowerShell** | Encoded commands, download cradles, attack tools | High → Critical |
-| **Unusual Auth Patterns** | Success after failures, multi-IP logins | Medium → High |
-| **Suspicious Outbound** | C2 ports, high-volume connections | Medium → Critical |
-| **Privilege Escalation** | Escalation events, suspicious service installs | High → Critical |
+| **Brute-Force Login** | Multiple failed logins from same IP | Medium â†’ Critical |
+| **Suspicious PowerShell** | Encoded commands, download cradles, attack tools | High â†’ Critical |
+| **Unusual Auth Patterns** | Success after failures, multi-IP logins | Medium â†’ High |
+| **Suspicious Outbound** | C2 ports, high-volume connections | Medium â†’ Critical |
+| **Privilege Escalation** | Escalation events, suspicious service installs | High â†’ Critical |
 
 Each alert includes:
 - Detection rule name
 - Supporting evidence (from actual data only)
 - Severity classification
-- Risk score (0–100)
+- Risk score (0â€“100)
 - Recommended investigation steps
 
 ### C. Incident Management
+
+![Dashboard Preview](assets/dashboard.png)
+
 - Create and track incidents with full lifecycle
-- Filter by severity and status (open → investigating → contained → closed)
+- Filter by severity and status (open â†’ investigating â†’ contained â†’ closed)
 - SQLite persistence across sessions
 - Investigation step tracking
 
 ### D. Qwen AI Security Analyst
+
+![Dashboard Preview](assets/dashboard.png)
+
 - Explain incidents using actual event evidence
 - Summarize suspicious activity patterns
 - Suggest detailed investigation steps
 - Generate comprehensive incident reports
 - Custom security queries
 - **Graceful degradation**: works without API key (rule-based fallbacks)
-- **Never invents evidence** — analyzes only what's provided
+- **Never invents evidence** â€” analyzes only what's provided
 
 ### E. Professional Dashboard
+
+![Dashboard Preview](assets/dashboard.png)
+
 - Dark SOC-themed interface
 - KPI metrics (events, alerts, critical incidents)
 - Severity distribution chart
@@ -112,6 +139,9 @@ Each alert includes:
 - Top alerts with risk scores
 
 ### F. Reporting
+
+![Dashboard Preview](assets/dashboard.png)
+
 - Downloadable Markdown incident reports
 - CSV export for alerts
 - CSV export for events
@@ -119,36 +149,69 @@ Each alert includes:
 
 ---
 
-## 🚀 Installation
+## ðŸš€ Installation
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ### Prerequisites
+
+![Dashboard Preview](assets/dashboard.png)
+
 - Python 3.11+
 - 4GB+ RAM (8GB recommended)
 - No GPU required
 
 ### Quick Start
 
+![Dashboard Preview](assets/dashboard.png)
+
+
 ```bash
 # 1. Clone the repository
+
+![Dashboard Preview](assets/dashboard.png)
+
 git clone https://github.com/YOUR_USERNAME/SentinelAI.git
 cd SentinelAI
 
 # 2. Create virtual environment
+
+![Dashboard Preview](assets/dashboard.png)
+
 python -m venv venv
 
 # Activate on Windows:
+
+![Dashboard Preview](assets/dashboard.png)
+
 venv\Scripts\activate
 # Activate on macOS/Linux:
+
+![Dashboard Preview](assets/dashboard.png)
+
 source venv/bin/activate
 
 # 3. Install dependencies
+
+![Dashboard Preview](assets/dashboard.png)
+
 pip install -r requirements.txt
 
-# 4. Configure environment (optional — for AI features)
+# 4. Configure environment (optional â€” for AI features)
+
+![Dashboard Preview](assets/dashboard.png)
+
 cp .env.example .env
 # Edit .env and add your Qwen API key
 
+![Dashboard Preview](assets/dashboard.png)
+
+
 # 5. Run the application
+
+![Dashboard Preview](assets/dashboard.png)
+
 streamlit run app.py
 ```
 
@@ -156,14 +219,23 @@ The dashboard opens at **http://localhost:8501**
 
 ---
 
-## ⚙️ Configuration
+## âš™ï¸ Configuration
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ### Environment Variables
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 Create a `.env` file (or copy from `.env.example`):
 
 ```env
 # Qwen API Configuration
+
+![Dashboard Preview](assets/dashboard.png)
+
 QWEN_API_KEY=your_qwen_api_key_here
 QWEN_MODEL=qwen-plus
 QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -175,9 +247,12 @@ QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 | `QWEN_MODEL` | Model to use (default: qwen-plus) | No |
 | `QWEN_BASE_URL` | API base URL | No |
 
-*\*The application works fully without AI — detection rules, dashboards, and reports all function without an API key.*
+*\*The application works fully without AI â€” detection rules, dashboards, and reports all function without an API key.*
 
 ### Getting a Qwen API Key
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 1. Visit [Alibaba Cloud DashScope](https://dashscope.console.aliyun.com/)
 2. Create an account and generate an API key
@@ -185,25 +260,46 @@ QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 
 ---
 
-## 📸 Screenshots
+## ðŸ“¸ Screenshots
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ### Dashboard
+
+![Dashboard Preview](assets/dashboard.png)
+
 > *Dark-themed SOC dashboard with KPIs, severity distribution, and event timeline*
 
 ### Threat Detection
+
+![Dashboard Preview](assets/dashboard.png)
+
 > *Explainable alerts with evidence, risk scores, and investigation steps*
 
 ### Incident Management
+
+![Dashboard Preview](assets/dashboard.png)
+
 > *Full incident lifecycle tracking with status updates*
 
 ### AI Analysis
+
+![Dashboard Preview](assets/dashboard.png)
+
 > *Qwen-powered incident explanation and investigation guidance*
 
 ---
 
-## 📖 Sample Use Case
+## ðŸ“– Sample Use Case
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ### Scenario: Detecting a Brute-Force Attack
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 1. **Load Data**: Click "Load Sample Data" to import synthetic security logs
 2. **View Dashboard**: See 35 events with multiple alerts highlighted
@@ -215,79 +311,145 @@ QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 
 ---
 
-## 🧪 Testing
+## ðŸ§ª Testing
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ```bash
 # Run all tests
+
+![Dashboard Preview](assets/dashboard.png)
+
 pytest tests/ -v
 
 # Run with coverage
+
+![Dashboard Preview](assets/dashboard.png)
+
 pytest tests/ --cov=src --cov-report=term-missing
 
 # Run specific test class
+
+![Dashboard Preview](assets/dashboard.png)
+
 pytest tests/test_sentinelai.py::TestDetectionRules -v
 ```
 
 ### Test Coverage
+
+![Dashboard Preview](assets/dashboard.png)
+
 - **Log Parser**: JSON/CSV parsing, field normalization, validation
 - **Detection Rules**: All 5 rules with positive/negative cases
 - **Database**: CRUD operations, session isolation
 - **Reports**: Markdown generation, CSV export
-- **Integration**: Full pipeline from parse → detect → store → report
+- **Integration**: Full pipeline from parse â†’ detect â†’ store â†’ report
 
 ---
 
-## 📁 Project Structure
+## ðŸ“ Project Structure
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ```
 SentinelAI/
-├── app.py                      # Main Streamlit application
-├── requirements.txt            # Python dependencies
-├── .env.example               # Environment template
-├── .gitignore                 # Git ignore rules
-├── README.md                  # This file
-├── src/
-│   ├── __init__.py
-│   ├── detection/
-│   │   ├── __init__.py
-│   │   └── rules.py           # 5 threat detection rules
-│   ├── analysis/
-│   │   ├── __init__.py
-│   │   ├── log_parser.py      # JSON/CSV log parsing
-│   │   └── report_generator.py # Report & CSV export
-│   ├── database/
-│   │   ├── __init__.py
-│   │   └── models.py          # SQLite database layer
-│   └── ai/
-│       ├── __init__.py
-│       └── qwen_client.py     # Qwen AI integration
-├── data/
-│   └── sample_logs/
-│       ├── security_events.json  # Synthetic attack scenarios
-│       └── normal_activity.csv   # Synthetic normal activity
-├── tests/
-│   ├── __init__.py
-│   └── test_sentinelai.py     # Comprehensive test suite
-└── docs/
-    └── (additional documentation)
+â”œâ”€â”€ app.py                      # Main Streamlit application
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ requirements.txt            # Python dependencies
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ .env.example               # Environment template
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ .gitignore                 # Git ignore rules
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ README.md                  # This file
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ detection/
+â”‚   â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”‚   â””â”€â”€ rules.py           # 5 threat detection rules
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”‚   â”œâ”€â”€ analysis/
+â”‚   â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”‚   â”œâ”€â”€ log_parser.py      # JSON/CSV log parsing
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”‚   â”‚   â””â”€â”€ report_generator.py # Report & CSV export
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”‚   â”œâ”€â”€ database/
+â”‚   â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”‚   â””â”€â”€ models.py          # SQLite database layer
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”‚   â””â”€â”€ ai/
+â”‚       â”œâ”€â”€ __init__.py
+â”‚       â””â”€â”€ qwen_client.py     # Qwen AI integration
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ sample_logs/
+â”‚       â”œâ”€â”€ security_events.json  # Synthetic attack scenarios
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”‚       â””â”€â”€ normal_activity.csv   # Synthetic normal activity
+
+![Dashboard Preview](assets/dashboard.png)
+
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â””â”€â”€ test_sentinelai.py     # Comprehensive test suite
+
+![Dashboard Preview](assets/dashboard.png)
+
+â””â”€â”€ docs/
+    â””â”€â”€ (additional documentation)
 ```
 
 ---
 
-## 🔒 Security & Privacy
+## ðŸ”’ Security & Privacy
 
-- **No hardcoded API keys** — all secrets via environment variables
-- **Synthetic data only** — sample logs contain no real information
-- **Local processing** — logs are parsed locally, never sent to external services
-- **AI is optional** — all core features work without API connectivity
-- **No automatic remediation** — detection only, human decision required
-- **File validation** — uploaded files are validated before processing
+![Dashboard Preview](assets/dashboard.png)
+
+
+- **No hardcoded API keys** â€” all secrets via environment variables
+- **Synthetic data only** â€” sample logs contain no real information
+- **Local processing** â€” logs are parsed locally, never sent to external services
+- **AI is optional** â€” all core features work without API connectivity
+- **No automatic remediation** â€” detection only, human decision required
+- **File validation** â€” uploaded files are validated before processing
 
 ---
 
-## 🚧 Limitations & Future Improvements
+## ðŸš§ Limitations & Future Improvements
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 ### Current Limitations (MVP)
+
+![Dashboard Preview](assets/dashboard.png)
+
 - SQLite for single-user use (not suitable for team deployment)
 - No real-time log streaming (file-based import only)
 - Detection rules are static (no machine learning)
@@ -295,6 +457,9 @@ SentinelAI/
 - Limited to Qwen AI provider
 
 ### Planned Improvements
+
+![Dashboard Preview](assets/dashboard.png)
+
 - [ ] PostgreSQL support for multi-user deployment
 - [ ] Real-time log ingestion via syslog/HTTP endpoints
 - [ ] Additional detection rules (MITRE ATT&CK mapping)
@@ -308,13 +473,19 @@ SentinelAI/
 
 ---
 
-## 📄 License
+## ðŸ“„ License
 
-MIT License — see LICENSE file for details.
+![Dashboard Preview](assets/dashboard.png)
+
+
+MIT License â€” see LICENSE file for details.
 
 ---
 
-## 🤝 Contributing
+## ðŸ¤ Contributing
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 Contributions welcome! Please:
 1. Fork the repository
@@ -325,7 +496,10 @@ Contributions welcome! Please:
 
 ---
 
-## ⚠️ Disclaimer
+## âš ï¸ Disclaimer
+
+![Dashboard Preview](assets/dashboard.png)
+
 
 SentinelAI is a **demonstration and educational tool**. It is not a replacement for professional SIEM/SOC solutions. Use only with synthetic or authorized data. The authors are not responsible for misuse.
 
@@ -333,8 +507,9 @@ SentinelAI is a **demonstration and educational tool**. It is not a replacement 
 
 <div align="center">
 
-**Built with 🛡️ for the cybersecurity community**
+**Built with ðŸ›¡ï¸ for the cybersecurity community**
 
-*SentinelAI v1.0 — MVP*
+*SentinelAI v1.0 â€” MVP*
 
 </div>
+

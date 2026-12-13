@@ -1,0 +1,11 @@
+timestamp,source_ip,destination_ip,username,event_type,severity,description
+2026-12-13T08:00:00,192.168.1.50,10.0.0.50,user01,login_success,info,Normal morning login
+2026-12-13T08:30:15,10.0.0.75,10.0.0.100,analyst01,login_success,info,SOC analyst login
+2026-12-13T09:00:00,10.0.0.10,10.0.0.1,system,config_change,medium,Antivirus definitions updated
+2026-12-13T09:15:22,192.168.1.150,10.0.0.50,user02,login_failed,medium,Failed login - password expired
+2026-12-13T09:15:45,192.168.1.150,10.0.0.50,user02,login_success,info,Successful login after password reset
+2026-12-13T10:00:00,10.0.0.30,10.0.0.200,developer,login_success,info,Developer workstation login
+2026-12-13T10:30:00,10.0.0.30,10.0.0.1,developer,powershell_exec,low,Routine build script execution
+2026-12-13T11:00:00,10.0.0.80,10.0.0.100,manager01,login_success,info,Management login
+2026-12-13T11:30:15,10.0.0.45,198.51.100.50,webserver,outbound_connection,low,Outbound API call to partner service
+2026-12-13T12:00:00,10.0.0.1,10.0.0.1,system,config_change,info,Scheduled maintenance window started

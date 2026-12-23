@@ -210,7 +210,7 @@ class AbuseIPDBProvider:
             resp = requests.get(
                 self.API_URL,
                 headers={"Key": self.api_key, "Accept": "application/json"},
-                params={"ipAddress": indicator, "maxAgeInDays": 90},
+                params={"ipAddress": indicator, "maxAgeInDays": "90"},
                 timeout=self.timeout,
             )
         except requests.RequestException as exc:

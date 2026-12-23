@@ -3,31 +3,31 @@ SentinelAI — Test Suite
 Tests for log parser, detection rules, database, and report generator.
 """
 
+import json
 import os
 import sys
-import json
-import pytest
 import tempfile
+
+import pytest
 
 # Add project root to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from src.analysis.log_parser import parse_json_logs, parse_csv_logs, parse_log_file, _normalize_event
-from src.detection.rules import (
-    detect_brute_force,
-    detect_suspicious_powershell,
-    detect_unusual_auth,
-    detect_suspicious_outbound,
-    detect_privilege_escalation,
-    run_all_rules,
-)
-from src.database.models import SentinelDB
+from src.analysis.log_parser import _normalize_event, parse_csv_logs, parse_json_logs, parse_log_file
 from src.analysis.report_generator import (
-    generate_incident_report_md,
     export_alerts_csv,
     export_events_csv,
+    generate_incident_report_md,
 )
-
+from src.database.models import SentinelDB
+from src.detection.rules import (
+    detect_brute_force,
+    detect_privilege_escalation,
+    detect_suspicious_outbound,
+    detect_suspicious_powershell,
+    detect_unusual_auth,
+    run_all_rules,
+)
 
 # ─── Fixtures ────────────────────────────────────────────────────────────────
 
@@ -192,7 +192,9 @@ class TestDetectionRules:
         alerts = detect_suspicious_powershell(powershell_events)
         assert len(alerts) >= 1
         assert "PowerShell" in alerts[0]["rule_name"]
-        assert alerts[0]["severity"] in ("high", "critical")
+        # v2 calibrates severity: weak indicators alone are medium confidence/severity;
+        # decoded high-risk content escalates (covered in test_detection_v2.py).
+        assert alerts[0]["severity"] in ("medium", "high", "critical")
 
     def test_no_powershell_alerts_for_clean_events(self, sample_events):
         alerts = detect_suspicious_powershell(sample_events)
@@ -204,11 +206,13 @@ class TestDetectionRules:
         rule_names = [a["rule_name"] for a in alerts]
         assert any("Success After Failures" in name for name in rule_names)
 
-    def test_suspicious_outbound_c2_port(self, outbound_events):
+    def test_suspicious_outbound_nonstandard_port(self, outbound_events):
+        # v2: renamed from "Known C2 Port" — a port alone is not proof of C2.
         alerts = detect_suspicious_outbound(outbound_events)
-        c2_alerts = [a for a in alerts if "C2 Port" in a["rule_name"]]
-        assert len(c2_alerts) >= 1
-        assert c2_alerts[0]["severity"] == "critical"
+        port_alerts = [a for a in alerts if "Non-Standard Port" in a["rule_name"]]
+        assert len(port_alerts) >= 1
+        assert port_alerts[0]["severity"] == "high"
+        assert port_alerts[0]["confidence"] == "medium"
 
     def test_suspicious_outbound_high_volume(self, outbound_events):
         alerts = detect_suspicious_outbound(outbound_events)
@@ -417,7 +421,7 @@ class TestIntegration:
         for fname in os.listdir(sample_dir):
             if fname.endswith((".json", ".csv")):
                 fpath = os.path.join(sample_dir, fname)
-                with open(fpath, "r", encoding="utf-8") as f:
+                with open(fpath, encoding="utf-8") as f:
                     content = f.read()
                 events, errors = parse_log_file(fname, content)
                 assert len(events) > 0, f"No events parsed from {fname}"

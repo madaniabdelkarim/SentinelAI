@@ -142,10 +142,3 @@ python -m mypy
 | « AI not configured » | Normal sans clé : mets `QWEN_API_KEY` dans `.env`, ou utilise l'analyse déterministe |
 | Aucune alerte | Charge d'abord des données (Event Explorer → Import) |
 | Port 8501 occupé | `python -m streamlit run app.py --server.port 8502` |
-
-## 12. Pour aller plus loin
-
-- [`LEARN_SENTINELAI_FR.md`](../LEARN_SENTINELAI_FR.md) : comprendre le code en profondeur (avec questions d'entretien).
-- [`DETECTION_ENGINE.md`](DETECTION_ENGINE.md) : le détail des règles.
-- [`AI_ANALYST.md`](AI_ANALYST.md) : la conception et la sécurité de l'IA.
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) : l'architecture et le schéma de base de données.

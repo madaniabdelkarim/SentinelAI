@@ -1,0 +1,35 @@
+[project]
+name = "sentinelai"
+version = "2.0.0"
+description = "Educational AI-assisted SOC investigation and security analytics platform"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".pytest_cache", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    "E501",  # line length handled by formatter tolerance
+    "B008",  # function calls in defaults (dataclass field patterns)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = false
+exclude = ["^tests/", "^data/"]
+# Practical scope: the core logic modules are typed; Streamlit UI modules are
+# excluded from strict checking because st.* APIs are dynamically typed.
+files = ["src/config.py", "src/timeutil.py", "src/detection", "src/analysis", "src/intel", "src/database", "src/ai"]

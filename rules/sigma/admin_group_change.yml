@@ -1,0 +1,30 @@
+title: Administrative Group Membership Change
+id: 2c8d5e7f-1a3b-4c6d-9e0f-sentinel0002
+status: experimental
+description: >
+  Detects account modification events that add an account to a privileged
+  group. Removals are filtered out (lower risk). Original rule authored for
+  SentinelAI in Sigma syntax; evaluated by the documented Sigma subset.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: SentinelAI project
+date: 2026-12-23
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    event_type: account_modified
+    description|contains:
+      - 'Domain Admins'
+      - 'Enterprise Admins'
+      - 'Administrators'
+  filter:
+    description|contains:
+      - 'removed from'
+  condition: selection and not filter
+level: high

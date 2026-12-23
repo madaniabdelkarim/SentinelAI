@@ -27,6 +27,9 @@ Thumbs.db
 # Data (never commit real logs)
 data/uploads/
 *.db
+*.db-wal
+*.db-shm
+config.local.json
 
 # Testing
 .pytest_cache/

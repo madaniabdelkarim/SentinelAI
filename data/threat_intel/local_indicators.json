@@ -1,0 +1,20 @@
+{
+  "203.0.113.50": {
+    "verdict": "reported_suspicious",
+    "note": "SYNTHETIC demo indicator (TEST-NET-3 documentation range). Used in the bundled sample attack chain as a simulated C2 destination. Not a real threat indicator.",
+    "confidence": "low",
+    "references": ["https://datatracker.ietf.org/doc/html/rfc5737"]
+  },
+  "203.0.113.100": {
+    "verdict": "reported_suspicious",
+    "note": "SYNTHETIC demo indicator (TEST-NET-3 documentation range). Simulated suspicious DNS destination in sample data.",
+    "confidence": "low",
+    "references": ["https://datatracker.ietf.org/doc/html/rfc5737"]
+  },
+  "198.51.100.25": {
+    "verdict": "unknown",
+    "note": "SYNTHETIC demo indicator (TEST-NET-2 documentation range). Simulated cloud-storage destination in sample data; no reputation claim.",
+    "confidence": "low",
+    "references": ["https://datatracker.ietf.org/doc/html/rfc5737"]
+  }
+}

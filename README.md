@@ -115,7 +115,7 @@ Loading them triggers real alerts so the demo is non-trivial. **Results from syn
 5. **Reports** — export Markdown investigation reports and CSV files.
 6. **Settings** — tune thresholds, AI, threat intel, retention; purge or clear data.
 
-A beginner-friendly French walkthrough is in [`docs/USER_GUIDE_FR.md`](docs/USER_GUIDE_FR.md), and a deep teaching guide is in [`LEARN_SENTINELAI_FR.md`](LEARN_SENTINELAI_FR.md).
+A French walkthrough is available in docs/USER_GUIDE_FR.md.
 
 ## Testing & quality
 
@@ -163,7 +163,6 @@ Python 3.11+ · Streamlit · SQLite (WAL) · Plotly · pandas · Qwen (OpenAI-co
 - [`docs/AI_ANALYST.md`](docs/AI_ANALYST.md) — AI design and safety
 - [`docs/AI_GOVERNANCE.md`](docs/AI_GOVERNANCE.md) · [`docs/PRIVACY_AND_SECURITY.md`](docs/PRIVACY_AND_SECURITY.md) · [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) · [`docs/LEGAL_REFERENCES.md`](docs/LEGAL_REFERENCES.md)
 - [`docs/USER_GUIDE_FR.md`](docs/USER_GUIDE_FR.md) — guide utilisateur (FR)
-- [`LEARN_SENTINELAI_FR.md`](LEARN_SENTINELAI_FR.md) — apprendre le projet en profondeur (FR)
 
 ## Legal & data references
 

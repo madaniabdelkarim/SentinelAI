@@ -40,8 +40,6 @@ Technical references:
 **Caveat:** the AI Act's obligations attach to providers/deployers in specific roles and risk classes. This project makes no claim to fulfil them; it only demonstrates corresponding engineering safeguards.
 
 ## Introductory reading (secondary — not authoritative)
-
-- Wikipedia: "General Data Protection Regulation", "Artificial Intelligence Act" — useful for orientation only; always confirm against the EUR-Lex texts above.
 - MITRE ATT&CK "Getting Started" and Sigma documentation — technical, authoritative for their own specs.
 
 ## How to verify
